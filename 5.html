@@ -58,9 +58,9 @@
         ================================================================= -->
         <div class="post-content">
 <h2>课程内容记录</h2>
-<p>这节课在 EDA 软件里完整做了一块「龙形」LED 灯板：从原理图开始，到 PCB 元件布局、走线，再到 3D 预览检查，把一块电路板从想法画成了能看见的实物模型。板子用纽扣电池供电，两路「限流电阻 + 贴片 LED」并联接在电池两端，板面则用龙的图案做外形和装饰，让电路板不只是功能件，也带上了自己的设计感。</p>
+<p>这节课开始上手嵌入式计算：认识 ESP32 开发板，用杜邦线把排针上的电源和信号引脚引出来接外围电路，再通过 USB 线连到电脑，完成供电、串口通信和程序烧录，让写好的代码真正控制硬件。开发板的核心是 ESP32-WROOM-32 模组，集成了 Wi-Fi 和蓝牙；板子上还有 micro USB 接口、USB 转串口芯片、EN / BOOT 两个按键，以及两侧引出的双排排针。</p>
 
-<h2>使用的软件与元件</h2>
+<h2>使用的硬件与软件</h2>
 <table>
 <thead>
 <tr>
@@ -69,48 +69,72 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>EDA 软件</td>
-<td>绘制原理图、布局布线、DRC 检查、3D 预览（立创 EDA）</td>
+<td>ESP32 开发板</td>
+<td>主控为 ESP32-WROOM-32 模组（双核，集成 Wi-Fi / 蓝牙），3.3V 逻辑电平，板载 PCB 天线</td>
 </tr>
 <tr>
-<td>LED1、LED2</td>
-<td>贴片发光二极管，两颗作指示灯</td>
+<td>杜邦线</td>
+<td>连接排针与外围模块，用不同颜色区分电源、地和信号</td>
 </tr>
 <tr>
-<td>R1、R2</td>
-<td>直插限流电阻，串在 LED 回路中限制电流</td>
+<td>Micro USB 数据线</td>
+<td>给开发板供电，同时用于串口通信和程序下载</td>
 </tr>
 <tr>
-<td>B1</td>
-<td>纽扣电池座，为整块板供电</td>
+<td>Arduino IDE</td>
+<td>编写、编译并上传程序，开发板选择 ESP32 Dev Module</td>
 </tr>
 <tr>
-<td>板框与图案</td>
-<td>龙形轮廓与板面图案，做在 PCB 外形 / 丝印层上</td>
+<td>USB 转串口驱动</td>
+<td>让电脑识别开发板的串口（CH340 / CP2102 等）</td>
 </tr>
 </tbody></table>
 
-<h2>设计过程</h2>
+<h2>开发板上都有什么</h2>
+<ul>
+<li><strong>ESP32-WROOM-32 模组</strong>：主控芯片 + 闪存 + 板载天线，板子最下面金色弯折的走线就是天线</li>
+<li><strong>micro USB 接口</strong>：位于板子顶部，负责供电和与电脑通信</li>
+<li><strong>EN / BOOT 按键</strong>：EN 用于复位，BOOT 用于进入下载模式</li>
+<li><strong>双排排针</strong>：引出 3V3、GND、VIN 以及多个 GPIO，方便用杜邦线接外部电路</li>
+<li><strong>安装孔</strong>：底部两个圆孔，方便固定</li>
+</ul>
 
-<h3>第一步：画原理图</h3>
-<p>把电路拆成两条一样的支路：电池正极 → 限流电阻 → LED 阳极，LED 阴极回到电池负极。确认每个元件的位号和参数（R1、R2 用同一阻值，LED1、LED2 方向一致），再检查一遍连线没有悬空。</p>
+<figure>
+  <img src="assets/embedded-esp32.jpg" alt="ESP32 开发板与杜邦线接线实拍">
+  <figcaption>图 1：ESP32 开发板 —— 紫色板面、顶部金属 USB 口、中间的 ESP32 模组和底部的 PCB 天线，两侧排针上插着多根杜邦线</figcaption>
+</figure>
 
-<h3>第二步：PCB 布局与布线</h3>
-<p>先在板框里摆元件：电池座放在下方，两颗 LED 并排放在板子中央，限流电阻放在右侧、靠近 LED，缩短走线距离。然后按「电池 → 电阻 → LED → 电池」的电流路径连线，电源和回路走线加宽一些。龙形图案用曲线工具描出来，作为板子外形/板面图案。</p>
+<h2>基础练习</h2>
 
-<h3>第三步：3D 预览检查</h3>
-<p>布线完成后切换到 3D 视图，可以直接看到蓝色阻焊层、金色图案和焊好的元件：检查两个贴片 LED 的极性方向、电阻的封装和位置是否合理、板框外形有没有断开，顺便看了眼整体颜值，确认没问题再导出生产文件。</p>
+<h3>练习一：认识引脚并接线</h3>
+<ul>
+<li><strong>操作步骤</strong>：对着板子上的丝印找到 3V3、GND 和目标 GPIO，用杜邦线从排针引出；电源、地、信号分别用不同颜色的线，插线前先断电，插完再检查一遍有没有插错位。</li>
+<li><strong>要点</strong>：ESP32 的 IO 是 3.3V 电平，不能直接接 5V 信号；GND 要共地，否则信号没有参考。</li>
+</ul>
 
-<div class="photo-grid">
-  <figure>
-    <img src="assets/embedded-dragon-pcb.png" alt="龙形 LED 板的 PCB 布局布线视图">
-    <figcaption>图 1：PCB 布局布线视图 —— 电池座 B1、限流电阻 R1 / R2、贴片 LED1 / LED2 与龙形板框</figcaption>
-  </figure>
-  <figure>
-    <img src="assets/embedded-dragon-3d.png" alt="龙形 LED 板的三维预览">
-    <figcaption>图 2：3D 预览 —— 蓝色板面、金色龙纹与元件立体效果</figcaption>
-  </figure>
-</div>
+<h3>练习二：搭建环境并烧录第一个程序</h3>
+<ul>
+<li><strong>操作步骤</strong>：安装 Arduino IDE 并添加 ESP32 开发板支持包 → 开发板选「ESP32 Dev Module」→ 选择对应的串口 → 编写程序并点击上传 → 打开串口监视器（115200）看输出。</li>
+<li><strong>实现效果</strong>：程序上传成功后板载 LED 周期性闪烁，串口监视器里同步打印 LED ON / LED OFF。</li>
+</ul>
+<pre><code class="language-c">// ESP32 入门程序：串口打印 + 板载 LED 闪烁
+const int LED_PIN = 2;   // 大多数 ESP32 开发板的板载 LED 接在 GPIO2
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(LED_PIN, OUTPUT);
+  Serial.println("ESP32 ready!");
+}
+
+void loop() {
+  digitalWrite(LED_PIN, HIGH);
+  Serial.println("LED ON");
+  delay(500);
+  digitalWrite(LED_PIN, LOW);
+  Serial.println("LED OFF");
+  delay(500);
+}
+</code></pre>
 
 <h2>遇到的问题</h2>
 <table>
@@ -122,29 +146,34 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>走线连不上、有飞线</td>
-<td>导线只画到焊盘边缘，没有真正吸附到焊盘中心</td>
-<td>放大后重新从焊盘中心拉线，跑一遍 DRC 确认没有未连接网络</td>
+<td>电脑识别不到串口</td>
+<td>用的是只能充电的 USB 线，或没装 USB 转串口驱动</td>
+<td>换带数据线的 USB 线，安装 CH340 / CP2102 驱动，在设备管理器里确认 COM 口</td>
 </tr>
 <tr>
-<td>LED 极性搞混</td>
-<td>贴片 LED 两个焊盘外形相近，没注意阳极 / 阴极</td>
-<td>对照封装丝印和极性标识，统一方向后重新布线</td>
+<td>上传失败，一直卡在 Connecting</td>
+<td>没进入下载模式，或串口被串口监视器占用</td>
+<td>按住 BOOT 键再点上传，出现 Connecting 后松开；上传前关闭串口监视器</td>
 </tr>
 <tr>
-<td>3D 预览里元件不显示或歪了</td>
-<td>封装没有绑定 3D 模型，或摆放角度不对</td>
-<td>给元件重新指定封装 / 3D 模型，旋转到正确朝向</td>
+<td>串口监视器显示乱码</td>
+<td>波特率和程序里 Serial.begin 设置的不一致</td>
+<td>把串口监视器右下角波特率改成 115200，与代码保持一致</td>
 </tr>
 <tr>
-<td>龙形轮廓不好画</td>
-<td>曲线多、节点密，手绘容易断线</td>
-<td>用曲线工具分段描，或导入图案描边后再修整节点</td>
+<td>接上线后没反应，甚至板子发烫</td>
+<td>杜邦线插错引脚，电源和地短路</td>
+<td>立刻断电，对照丝印重新核对 3V3 / GND / GPIO 再上电</td>
+</tr>
+<tr>
+<td>程序烧进去但没变化</td>
+<td>没有复位，或开发板型号选错</td>
+<td>按一下 EN 键复位；确认开发板选择的是 ESP32 Dev Module</td>
 </tr>
 </tbody></table>
 
 <h2>学习收获</h2>
-<p>第一次从零把一块板画到 3D 预览，最大的收获是理解了「原理图」和「PCB」是一一对应的：原理图上的每一根线，在 PCB 上都要变成真实的铜走线，少一根就会在 DRC 里报出来。布局时先摆大件、按电流方向放小件，走线会顺很多。把龙的图案放进电路板里，也让我发现硬件设计不只是功能，还能有造型和美感。</p>
+<p>第一次让代码真正控制硬件，感觉和纯软件编程很不一样：程序写错只是不亮，线接错却可能烧板子，所以接线前必须先看清楚丝印、断电检查。也弄明白了「烧录」和「供电」其实走的是同一根 USB 线，串口既是下载通道也是调试窗口。ESP32 体积不大却自带 Wi-Fi 和蓝牙，后面做物联网或智能硬件的小项目会很方便。</p>
 
         </div>
         <!-- ========== 可编辑区域：结束 ========== -->

@@ -58,70 +58,93 @@
         ================================================================= -->
         <div class="post-content">
 <h2>课程内容记录</h2>
-<p>（记录 PCB 设计这一节课的内容）</p>
-<h2>使用的软件</h2>
+<p>这节课在 EDA 软件里完整做了一块「龙形」LED 灯板：从原理图开始，到 PCB 元件布局、走线，再到 3D 预览检查，把一块电路板从想法画成了能看见的实物模型。板子用纽扣电池供电，两路「限流电阻 + 贴片 LED」并联接在电池两端，板面则用龙的图案做外形和装饰，让电路板不只是功能件，也带上了自己的设计感。</p>
+
+<h2>使用的软件与元件</h2>
 <table>
 <thead>
 <tr>
-<th>软件</th>
-<th>用途</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>（比如 立创 EDA / KiCad）</td>
-<td>绘制原理图与 PCB</td>
-</tr>
-</tbody></table>
-<h2>PCB 设计流程</h2>
-<ol>
-<li><strong>绘制原理图</strong> ——</li>
-<li><strong>元件布局</strong> ——</li>
-<li><strong>布线</strong> ——</li>
-<li><strong>DRC 检查</strong> ——</li>
-<li><strong>导出 Gerber</strong> ——</li>
-</ol>
-<h2>我的练习作品</h2>
-<h3>作品：（名称）</h3>
-<ul>
-<li><strong>功能</strong>：</li>
-<li><strong>板子尺寸</strong>：</li>
-<li><strong>层数</strong>：</li>
-<li><strong>元件数量</strong>：</li>
-</ul>
-<p><strong>原理图</strong>：</p>
-<!-- 图片：<img src="assets/pcb-sch.png" alt="原理图"> -->
-
-<p><strong>PCB 布局</strong>：</p>
-<!-- 图片：<img src="assets/pcb-layout.png" alt="PCB 布局"> -->
-
-<p><strong>实物</strong>：</p>
-<!-- 图片：<img src="assets/pcb-real.jpg" alt="PCB 实物"> -->
-
-<h2>设计要点</h2>
-<table>
-<thead>
-<tr>
-<th>要点</th>
+<th>项目</th>
 <th>说明</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>线宽</td>
-<td></td>
+<td>EDA 软件</td>
+<td>绘制原理图、布局布线、DRC 检查、3D 预览（立创 EDA）</td>
 </tr>
 <tr>
-<td>间距</td>
-<td></td>
+<td>LED1、LED2</td>
+<td>贴片发光二极管，两颗作指示灯</td>
 </tr>
 <tr>
-<td>过孔</td>
-<td></td>
+<td>R1、R2</td>
+<td>直插限流电阻，串在 LED 回路中限制电流</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>纽扣电池座，为整块板供电</td>
+</tr>
+<tr>
+<td>板框与图案</td>
+<td>龙形轮廓与板面图案，做在 PCB 外形 / 丝印层上</td>
 </tr>
 </tbody></table>
+
+<h2>设计过程</h2>
+
+<h3>第一步：画原理图</h3>
+<p>把电路拆成两条一样的支路：电池正极 → 限流电阻 → LED 阳极，LED 阴极回到电池负极。确认每个元件的位号和参数（R1、R2 用同一阻值，LED1、LED2 方向一致），再检查一遍连线没有悬空。</p>
+
+<h3>第二步：PCB 布局与布线</h3>
+<p>先在板框里摆元件：电池座放在下方，两颗 LED 并排放在板子中央，限流电阻放在右侧、靠近 LED，缩短走线距离。然后按「电池 → 电阻 → LED → 电池」的电流路径连线，电源和回路走线加宽一些。龙形图案用曲线工具描出来，作为板子外形/板面图案。</p>
+
+<h3>第三步：3D 预览检查</h3>
+<p>布线完成后切换到 3D 视图，可以直接看到蓝色阻焊层、金色图案和焊好的元件：检查两个贴片 LED 的极性方向、电阻的封装和位置是否合理、板框外形有没有断开，顺便看了眼整体颜值，确认没问题再导出生产文件。</p>
+
+<div class="photo-grid">
+  <figure>
+    <img src="assets/pcb-dragon-pcb.png" alt="龙形 LED 板的 PCB 布局布线视图">
+    <figcaption>图 1：PCB 布局布线视图 —— 电池座 B1、限流电阻 R1 / R2、贴片 LED1 / LED2 与龙形板框</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/pcb-dragon-3d.png" alt="龙形 LED 板的三维预览">
+    <figcaption>图 2：3D 预览 —— 蓝色板面、金色龙纹与元件立体效果</figcaption>
+  </figure>
+</div>
+
 <h2>遇到的问题</h2>
-<p>（记录布线、封装、DRC 报错等问题及解决方式）</p>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>原因</th>
+<th>解决办法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>走线连不上、有飞线</td>
+<td>导线只画到焊盘边缘，没有真正吸附到焊盘中心</td>
+<td>放大后重新从焊盘中心拉线，跑一遍 DRC 确认没有未连接网络</td>
+</tr>
+<tr>
+<td>LED 极性搞混</td>
+<td>贴片 LED 两个焊盘外形相近，没注意阳极 / 阴极</td>
+<td>对照封装丝印和极性标识，统一方向后重新布线</td>
+</tr>
+<tr>
+<td>3D 预览里元件不显示或歪了</td>
+<td>封装没有绑定 3D 模型，或摆放角度不对</td>
+<td>给元件重新指定封装 / 3D 模型，旋转到正确朝向</td>
+</tr>
+<tr>
+<td>龙形轮廓不好画</td>
+<td>曲线多、节点密，手绘容易断线</td>
+<td>用曲线工具分段描，或导入图案描边后再修整节点</td>
+</tr>
+</tbody></table>
+
 <h2>学习收获</h2>
-<p>（写下你的体会）</p>
+<p>第一次从零把一块板画到 3D 预览，最大的收获是理解了「原理图」和「PCB」是一一对应的：原理图上的每一根线，在 PCB 上都要变成真实的铜走线，少一根就会在 DRC 里报出来。布局时先摆大件、按电流方向放小件，走线会顺很多。把龙的图案放进电路板里，也让我发现硬件设计不只是功能，还能有造型和美感。</p>
 
         </div>
         <!-- ========== 可编辑区域：结束 ========== -->
