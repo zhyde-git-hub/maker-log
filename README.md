@@ -1,59 +1,84 @@
-# 创客课程日志
+# 从代码到实物：造你所想 · 个人日志
 
-「创客」课程的日志网站，共 **10 个板块**，每个板块一个独立网页。
-**入口文件：`/html/index.html`**
+张鸿宇 · 大功率半导体科学与工程专业
 
-在线预览：https://zhyde-git-hub.github.io/maker-log/
+《从代码到实物：造你所想》课程的个人日志网站。记录这一学期的实践过程：从个人简介、什么是创客、Git 项目管理，到 3D 设计与 3D 打印、电子焊接、嵌入式计算、PCB 设计、设计思维，以及中期创客项目和期末创新项目。
+
+- 仓库地址：[https://gitee.com/zhanghongyudegit/zhys-warehouse-1](https://gitee.com/zhanghongyudegit/zhys-warehouse-1)
+- 网站入口：[index.html](index.html)
 
 ---
 
-## 板块一览
+## 页面一览
 
-| 序 | 板块 | 页面文件 |
+| 序 | 内容 | 页面 |
 |:--:|------|------|
-| 1 | 个人简介 | `html/profile.html` |
-| 2 | 什么是创客 | `html/maker.html` |
-| 3 | Git | `html/git.html` |
-| 4 | 3D 设计与 3D 打印 | `html/3d-design.html` |
-| 5 | 电子焊接 | `html/soldering.html` |
-| 6 | 嵌入式计算 | `html/embedded.html` |
-| 7 | 中期创客项目 | `html/midterm.html` |
-| 8 | PCB 设计 | `html/pcb.html` |
-| 9 | 设计思维 | `html/design-thinking.html` |
-| 10 | 期末创新项目 | `html/final.html` |
+| 0 | 个人简介 | [0.html](0.html) |
+| 1 | 什么是创客 | [1.html](1.html) |
+| 2 | Git 项目管理 | [2.html](2.html) |
+| 3 | 3D 设计与 3D 打印 | [3.html](3.html) |
+| 4 | 电子焊接 | [4.html](4.html) |
+| 5 | 嵌入式计算 | [5.html](5.html) |
+| 6 | 中期创客项目 | [6.html](6.html) |
+| 7 | PCB 设计 | [7.html](7.html) |
+| 8 | 设计思维 | [8.html](8.html) |
+| 9 | 期末创新项目 | [9.html](9.html) |
+
+---
+
+## 做出来的东西
+
+| 作品 | 类型 | 记录页面 |
+|------|------|----------|
+| 手机支架 | 3D 建模 + 3D 打印（PLA，黄色） | [3.html](3.html) |
+| 方形收纳盒 | 3D 打印（PLA，黄色，两侧椭圆提手孔） | [3.html](3.html) |
+| LED 灯板 | 电子焊接（加热台焊贴片 + 烙铁焊直插，15 颗 LED 全亮） | [4.html](4.html) |
+
+---
+
+## 技术说明
+
+- **纯静态站点**：HTML + CSS + 少量原生 JavaScript，无框架、无构建步骤，可直接双击打开或托管在静态页面上。
+- **页面样式**：蓝色主调，卡片与时间线布局，顶部吸附导航；小屏幕自动折叠为菜单按钮。
+- **页面结构**：每个板块一个独立 HTML 页面，共用同一份 `assets/style.css`；页面之间用「上一板块 / 下一板块」串联。
+- **资源引用**：全部使用相对路径（`assets/...`），不依赖外部 CDN 或外链资源。
+
+---
+
+## 本地查看
+
+直接双击 `index.html` 即可打开。
+
+如果想用本地服务器：
+
+```bash
+python -m http.server 8000
+# 然后访问 http://localhost:8000/
+```
 
 ---
 
 ## 目录结构
 
 ```
-html/                 10 个板块页 + 入口页 index.html
-assets/               样式表、头像、图标、图片
-index.html            根目录跳转页（打开站点会自动进入 html/index.html）
-如何修改网站内容.md    ★ 日常更新内容看这份
-文档/                  部署过程记录（历史资料）
+.
+├── index.html                  # 首页：个人横幅 + 10 个板块入口
+├── 0.html ~ 9.html             # 各板块日志页面
+├── assets/
+│   ├── style.css               # 全站样式
+│   ├── avatar.svg              # 头像
+│   └── favicon.svg             # 站点图标
+├── html/
+│   └── index.html              # 兼容入口：跳转到 ../index.html
+├── .gitignore
+└── README.md
 ```
 
 ---
 
-## 怎么更新内容
+## 说明
 
-**直接在 Gitee 网页上改，不需要任何工具或命令。**
-
-具体步骤见 **《如何修改网站内容.md》**，一句话版本：
-
-> 打开 `html/` 里对应板块的文件 → 点「编辑」→ 在标注的「可编辑区域」里改中文文字 → 点「提交」。
-
----
-
-## 早期文件说明（现在用不到，可以忽略）
-
-以下目录是网站最初的「Markdown 生成网页」方案留下的，现在内容已直接固化在 `html/` 里，
-**不要修改它们，也不要再运行里面的脚本**（会覆盖手改的网页内容）：
-
-```
-content/       Markdown 内容源 + site.json
-src/           构建脚本（build.js / serve.js）
-admin/         网页版写作后台
-package.json   依赖与脚本
-```
+- `index.html`、`0.html`–`9.html` 与 `assets/` 需保持在同一目录，子页面的样式与图标都使用相对路径引用。
+- 早期用于生成页面的 Markdown 内容源与构建脚本已移除，现在内容直接写在各个 HTML 页面里，在 Gitee 网页上点「编辑」即可修改。
+- `html/index.html` 是为了兼容课程要求中「入口文件为 `/html/index.html`」的访问路径而保留的跳转页，打开后会进入根目录的 `index.html`。
+- 各板块的页面内容（作品、图片、参数、体会等）仍在持续补充中。
